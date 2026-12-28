@@ -1,0 +1,14 @@
+{
+  "name": "winning-writing",
+  "description": "The Winning Writing skill for clear English",
+  "owner": {
+    "name": "LotusFlowerRain"
+  },
+  "plugins": [
+    {
+      "name": "winning-writing",
+      "source": "./",
+      "description": "Write clear English people read and answer: cold emails, work emails, all-hands emails, op-eds and journal papers."
+    }
+  ]
+}
