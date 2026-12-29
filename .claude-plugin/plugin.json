@@ -1,7 +1,7 @@
 {
   "name": "winning-writing",
-  "version": "1.2.0",
-  "description": "Write clear English people read and answer: cold emails, work emails, all-hands emails, op-eds and journal papers. For engineers, non-native speakers and people early in their careers.",
+  "version": "1.3.0",
+  "description": "Write clear English people read and answer: cold emails, work emails, all-hands emails, op-eds and journal papers. Also makes AI drafts sound like you. For engineers, non-native speakers and people early in their careers.",
   "author": {
     "name": "LotusFlowerRain",
     "url": "https://github.com/LotusFlowerRain"
@@ -9,5 +9,5 @@
   "homepage": "https://github.com/LotusFlowerRain/winning-writing",
   "repository": "https://github.com/LotusFlowerRain/winning-writing",
   "license": "MIT",
-  "keywords": ["writing", "email", "cold-email", "op-ed", "academic-writing", "non-native-english"]
+  "keywords": ["writing", "email", "cold-email", "op-ed", "academic-writing", "non-native-english", "humanizer"]
 }

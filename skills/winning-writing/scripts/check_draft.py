@@ -83,9 +83,33 @@ HEDGES = [
 MACHINE = [
     r"delv\w+", r"tapestry", r"testament to", r"underscor\w+", r"pivotal", r"seamless\w*",
     r"evolving landscape", r"ever[- ]changing", r"it(?:'s| is) worth noting", r"it(?:'s| is) important to note",
-    r"not (?:just|only|merely) [^.;:!?]{2,60}(?:,|;) (?:but|it'?s|it is)", r"highlighting the", r"furthermore", r"moreover",
+    r"(?:not|\w+n't) (?:just|only|merely|simply) (?:about )?[^.;:!?]{2,60}[,;.] ?(?:but|it'?s|it is|they'?re|this is)\b", r"furthermore", r"moreover",
+    r"showcas\w+", r"intricate", r"vibrant", r"multifaceted", r"meticulous\w*", r"realm of",
+    r"(?:serves?|stands?) as an?", r"boasts?", r"at its core",
+    r"experts (?:agree|say|believe)", r"(?:studies|research) (?:show|shows|suggests?) that",
     r"in conclusion", r"fosters? (?:a|an)", r"navigat\w+ (?:the )?(?:complex\w*|challeng\w*|uncertain\w*)",
     r"emerge stronger", r"in these (?:challenging|difficult|uncertain) times",
+]
+# A comment hung on the end of a sentence: ", highlighting our commitment to quality".
+TAIL = (r",\s+(?:highlighting|underscoring|reflecting|showcasing|demonstrating|emphasizing|emphasising|reinforcing|"
+        r"signaling|signalling|symbolizing|solidifying|cementing|fostering|marking)\b[^.;!?\n]{0,40}")
+ANNOUNCE = [
+    r"the reason is simple", r"the (?:answer|truth|result|bottom line) is(?: simple| clear)?:", r"here'?s the (?:thing|deal|kicker|problem)",
+    r"here'?s (?:what|why|how) [^.:!?\n]{2,40}:", r"let'?s (?:dive|jump) in", r"let that sink in", r"make no mistake", r"let me be clear",
+    r"(?:want(?:ed)?|like) to (?:share|provide|give you) (?:a |an |some )?(?:quick |brief |important |exciting )?(?:update|news|overview)",
+    r"(?:thrilled|excited|delighted|proud) to (?:announce|share|introduce|unveil)", r"what (?:really|truly) matters",
+    r"that'?s (?:the|what) (?:real |makes )[^.!?\n]{2,40}",
+]
+EMAIL_FORMULA = [
+    r"(?:came|come) across your", r"(?:deeply|truly|very|really|particularly) (?:impressed|inspired|resonat\w+)", r"resonat(?:e|es|ed) (?:deeply |strongly )?with",
+    r"align(?:s|ed)? (?:perfectly|closely|well|strongly) with", r"(?:welcome|love|appreciate|cherish|value) the (?:opportunity|chance) to",
+    r"would you be open to", r"no worries if", r"rest assured", r"working (?:diligently|tirelessly|around the clock)",
+    r"time and consideration", r"(?:truly|sincerely|deeply|greatly) appreciate", r"thank you for your (?:continued )?(?:understanding|support|patience|dedication)",
+]
+RESIDUE = [
+    r"(?:certainly|absolutely|sure|of course)! (?:here|i)", r"here(?:'s| is) (?:a|an|the|your) (?:polished|revised|rewritten|improved|refined|updated|more \w+) (?:version|draft|email)",
+    r"great question", r"i hope this helps", r"as an ai", r"let me know if you(?:'d| would) like me to (?:adjust|change|make|refine|tweak|revise|shorten)",
+    r"\[your name here\]",
 ]
 LOADED = [
     r"smil\w+", r"cheerleader", r"dramatic\w*", r"emotional\w*", r"abrasive", r"bossy", r"feisty", r"shrill",
@@ -312,8 +336,8 @@ def main():
     wd = wrong_weekdays(raw)
     if wd:
         add("FIX", "The weekday does not fit the date", wd, "Find out which one is right")
-    if re.search(r"[\u2013\u2014]|\s--?\s", body):
-        c = len(re.findall(r"[\u2013\u2014]|\s--?\s", body))
+    if re.search(r"[\u2013\u2014]|(?<=\S)[ \t]--?[ \t]", body):
+        c = len(re.findall(r"[\u2013\u2014]|(?<=\S)[ \t]--?[ \t]", body))
         add("LOOK", f"{c} long dash(es). Many readers take them as a sign of machine text. Try a period or a comma")
     if body.count("!") > (0 if kind in {"cold-email", "board"} else 1):
         add("LOOK", f"{body.count('!')} exclamation mark(s)")
@@ -324,9 +348,26 @@ def main():
     hv = [f"{h} -> {r}" for p, r in HEAVY.items() for h in find([p], body)]
     if hv:
         add("LOOK", "Heavy phrase", hv)
-    mt = find(MACHINE, body)
-    if mt:
-        add("LOOK", "Reads like machine text", mt)
+    rs = find(RESIDUE, raw)
+    if rs:
+        add("FIX", "Left over from a chat with an AI", rs, "Delete")
+    mt = find(MACHINE + ANNOUNCE + ([] if research else [r"robust"]) + (EMAIL_FORMULA if kind in EMAIL else []), body)
+    mt += [" ".join(m.group(0).split()).strip(", ") for m in re.finditer(TAIL, body, re.I)]
+    drama = re.search(r"(?:^|(?<=[.!?]))\s*No [\w' ]{2,30}\.\s+No [\w' ]{2,30}\.", body)
+    if drama:
+        mt.append(" ".join(drama.group(0).split()).strip("."))
+    trios = re.findall(r"\b[a-z][\w-]+, [a-z][\w-]+,? (?:and|or) [a-z][\w-]+", body)
+    if len(trios) > max(1, n // 150):
+        mt.append(f"{len(trios)} lists of exactly three ({trios[0]}; {trios[1]})")
+    starts = [re.sub(r"\W", "", s.split()[0]).lower() for s in sents]
+    same = [w for w, x, y in zip(starts, starts[1:], starts[2:]) if w == x == y]
+    if same:
+        mt.append(f'three sentences in a row start with "{same[0].capitalize()}"')
+    mt = [x for i, x in enumerate(mt) if not any(x.lower() in y.lower() for j, y in enumerate(mt) if j != i)]
+    if len(mt) == 1:
+        add("LOOK", "One sign of machine text", mt, "Fine if this writer would say it")
+    elif mt:
+        add("LOOK", f"{len(mt)} signs of machine text", mt, "Rewrite the passage, not only the words. See references/sound-human.md")
     if not research:
         hd = find(HEDGES, body)
         if hd:

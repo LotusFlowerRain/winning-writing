@@ -153,14 +153,7 @@ The goal is their writing on a good day, not someone else's.
 - **The say-it-aloud test.** If they would not say the sentence in a meeting, or could not explain a word in it, choose a plainer one. This matters most when the email leads to a call.
 - **Keep the good strange things.** An unusual image or a direct phrase from another language can be the best line in the email. Fix it only if it confuses.
 - **Do not add idioms,** sports terms or slang they did not use.
-- **Remove the marks of machine text.** Readers now watch for them:
-  - words such as delve, tapestry, testament, underscore, pivotal, landscape, seamless
-  - "It is not just X, it is Y"
-  - three matching items in every sentence
-  - closing phrases such as "highlighting the importance of"
-  - a bold label at the start of every bullet
-  - long dashes everywhere. Use a period or a comma
-  - perfect balance and no detail that could be checked
+- **Remove the marks of machine text.** Correct English that a chatbot smoothed flat is not the goal. The signs, and how to fix them without losing the person, are in `sound-human.md`.
 
 ## How to explain changes
 

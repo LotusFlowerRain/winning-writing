@@ -1,9 +1,9 @@
 ---
 name: winning-writing
-description: "Write, edit, shorten or critique any English that another person has to read and act on: emails (a quick work email counts), cold outreach, follow-ups, pitches to investors or journalists, company all-hands and crisis notices, op-eds, articles, journal papers, abstracts, replies to reviewers, LinkedIn bios, thank-you notes and performance feedback. Built for engineers, non-native English speakers and people early in their careers. Use it before you answer whenever someone pastes a draft or asks to draft, fix, polish, shorten, translate into English or review one, or says their writing is too long, awkward, technical, stiff, or sounds like Chinglish or AI. Use it even when the request looks small, such as make this email shorter, and even if they never name this skill. Also for 英文邮件, 冷邮件, 全员信, 润色, 改短, 论文, 投稿, 观点文章. Not for code comments, API docs, contracts or fiction."
+description: "Write, edit, shorten or critique any English that another person has to read and act on: emails (a quick work email counts), cold outreach, follow-ups, pitches to investors or journalists, company all-hands and crisis notices, op-eds, articles, journal papers, abstracts, replies to reviewers, LinkedIn bios, thank-you notes and performance feedback. Built for engineers, non-native English speakers and people early in their careers. Use it before you answer whenever someone pastes a draft or asks to draft, fix, polish, shorten, humanize, translate into English or review one, or says their writing is too long, awkward, technical, stiff, or sounds like Chinglish, a robot or AI. Use it even when the request looks small, such as make this email shorter, and even if they never name this skill. Also for 英文邮件, 冷邮件, 全员信, 润色, 改短, 去AI味, 说人话, 论文, 投稿, 观点文章. Not for code comments, API docs, contracts or fiction."
 metadata:
-  version: "1.2.0"
-  updated: "2026-12-24"
+  version: "1.3.0"
+  updated: "2026-12-28"
 ---
 
 # Winning Writing
@@ -25,6 +25,7 @@ Most weak business writing fails the same way: it is written from the writer's s
 |---|---|---|
 | Facts or a goal, no draft | **Draft** | Finished text, with gaps marked in [brackets] |
 | A draft | **Edit** | A stronger version that keeps their facts and voice, plus the few changes that mattered most |
+| A draft whose message is fine but sounds like AI, or a request to humanize it | **Humanize** | The same message, facts and request in the writer's voice. Work out the occasion first (work email, cold email, all-hands, paper, op-ed, LinkedIn), because each needs a different edit. `references/sound-human.md` has the method for each |
 | Text for a place that bans AI writing, or a person who wants to learn | **Coach** | Questions and comments, no replacement sentences. Some outlets rule out even this |
 
 **Check the AI rule first when the text will be published, graded or judged as the person's own work**: op-eds, articles, papers, class assignments, application essays. The rules differ by outlet and changed fast in 2026. Some newspapers refuse a piece that AI edited, or one whose draft was pasted into an AI tool. Read the AI section of `references/op-ed-and-article.md` or `references/journal-paper.md` before you draft, and tell the person what you found in the first line of your answer. A mistake here can cost them the publication.
@@ -72,6 +73,7 @@ People early in their careers often say they have nothing special to offer. Help
 | Journal or conference paper, abstract, cover letter, reply to reviewers | `references/journal-paper.md` | The venue's limit |
 | LinkedIn About, thank-you note, board update, feedback given or received, notes for a call with a reporter | `references/more-formats.md` | 300 words or fewer |
 | Everyday work email to a colleague, manager, customer or supplier | `references/clear-english.md`, starting with "Everyday work email" | Under 120 words |
+| Anything a chatbot drafted, or that sounds like one | `references/sound-human.md` as well | The same length or shorter |
 | Any of these when the writer is not a native speaker, or the subject is technical | `references/clear-english.md` as well | |
 
 ## 4. Write
@@ -133,16 +135,31 @@ Finish the draft, then try to remove a third of it. Cut in this order:
 | We are driving synergies | We are merging the two teams |
 | extremely important | crucial, or say what happens without it |
 
-## 6. Check
+## 6. Make it sound like them
 
-1. Save the draft to a file and run `python scripts/check_draft.py draft.txt --type cold-email` from this skill's folder. Add `--max 200` if the venue sets a limit. Other types: `work-email`, `follow-up`, `all-hands`, `op-ed`, `abstract`, `paper`, `article`, `linkedin`, `thank-you`, `board`, `feedback`. It counts words, flags stock phrases, jargon, passive voice, leftover brackets and flat rhythm, and lists the names and numbers to verify. Treat each flag as a question, not an order. Brackets you left on purpose are fine until the text is sent. If it will not run, use the checklist at the end of the reference file. Either way, say nothing to the person about the checker or your process. They came for the text.
+You are a machine writing for a person, so your own habits get into every draft. Readers spot them, and trust the sender less. Go through the text once for these, including the lines you just wrote:
+
+- **Announcing:** "The reason is simple", "I wanted to share a quick update". Say the thing.
+- **A last line that sums up the lesson or reassures.** Stop at the last fact or the ask.
+- **"Not just X, but Y"** when nobody said X.
+- **Three matching items** where two are true, or where one is enough.
+- **A comment hung on the end:** ", highlighting our commitment to quality".
+- **Email formulas:** "I came across your work and was impressed", "resonates with", "I'd welcome the opportunity", "rest assured".
+- **Even rhythm:** every sentence and paragraph the same size. Give the part that matters more room.
+
+Then hear this person say it to this reader. Use their own words from the chat where they work, and contractions if they would. Do not fake it: no planted slang, typos, feelings or stories. If the text is clean and still blank, it lacks a detail only they have, so ask for one or leave a bracket. What sounds human depends on the occasion: contractions suit a work email, while papers and formal notices stay neutral and exact. If the draft already sounds like a person, leave it as it is, subject line included, and put any suggestion in the notes.
+
+## 7. Check
+
+1. Save the draft to a file and run `python scripts/check_draft.py draft.txt --type cold-email` from this skill's folder. Add `--max 200` if the venue sets a limit. Other types: `work-email`, `follow-up`, `all-hands`, `op-ed`, `abstract`, `paper`, `article`, `linkedin`, `thank-you`, `board`, `feedback`. It counts words, flags stock phrases, signs of machine text, jargon, passive voice, leftover brackets and flat rhythm, and lists the names and numbers to verify. Treat each flag as a question, not an order. Brackets you left on purpose are fine until the text is sent. If it will not run, use the checklist at the end of the reference file. Either way, say nothing to the person about the checker or your process. They came for the text.
 2. Verify every name, title, pronoun, number, date and link against a source, or list them for the person to verify. A misspelled name ends the conversation. Do not add a weekday to a date, or a date to a weekday, unless you have worked it out from a calendar.
-3. Read as the reader. After two lines, is it clear what this is and what you want?
-4. Read as the writer. Could this person say each sentence out loud in a meeting and defend it? If not, make it plainer.
-5. List the three hardest questions the reader could send back. Answer them in the text, or give them to the person in your notes.
-6. Assume it will be forwarded, leaked, or read in court.
+3. Compare the text with what the person gave you. Look for a cause, a motive, an exact date or a "that is why" that they never stated. These slip in when you join two sentences smoothly. "The lease is ending" is not "the lease ends that day". Go back to their claim, or flag yours in the notes.
+4. Read as the reader. After two lines, is it clear what this is and what you want?
+5. Read as the writer. Could this person say each sentence out loud in a meeting and defend it? If not, make it plainer.
+6. List the three hardest questions the reader could send back. Answer them in the text, or give them to the person in your notes.
+7. Assume it will be forwarded, leaked, or read in court.
 
-## 7. Return it
+## 8. Return it
 
 Put the finished text first, ready to copy. Only a warning that could stop them from using it, such as an AI rule, goes above it, in one or two lines. For an email:
 
